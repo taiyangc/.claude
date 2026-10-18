@@ -38,6 +38,7 @@ chrome/
 
 # Skills synced from claude.ai (your own skills/<name>/ stay tracked)
 skills/synced/
+skills/.trash/
 
 # Machine-local settings and credentials
 settings.local.json
