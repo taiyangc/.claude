@@ -23,6 +23,8 @@ gh-*.json
 .last*
 state/
 feedback/
+policy-limits*
+remote-settings*
 
 # Analytics and telemetry
 stats-cache.json
