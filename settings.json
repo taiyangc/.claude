@@ -2,25 +2,16 @@
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
   "env": {
     "CLAUDE_CODE_MAX_OUTPUT_TOKENS": "128000",
-    "CLAUDE_CODE_SUBAGENT_MODEL": "claude-opus-5-5[1m]",
+    "CLAUDE_CODE_SUBAGENT_MODEL": "claude-opus-5-6[1m]",
     "CLAUDE_CODE_EFFORT_LEVEL": "max",
     "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "95",
     "ENABLE_CLAUDEAI_MCP_SERVERS": "false"
   },
   "permissions": {
     "allow": [
-      "Bash",
       "WebSearch",
       "WebFetch",
-      "mcp__github__issue_write",
-      "mcp__github__get_me",
       "Skill(commit-commands:commit)",
-      "mcp__plugin_vercel_vercel__list_teams",
-      "mcp__plugin_vercel_vercel__list_projects",
-      "mcp__plugin_vercel_vercel__get_runtime_logs",
-      "mcp__plugin_vercel_vercel__get_deployment",
-      "mcp__plugin_vercel_vercel__get_deployment_build_logs",
-      "mcp__plugin_vercel_vercel__web_fetch_vercel_url",
       "mcp__plugin_playwright_playwright__browser_navigate",
       "mcp__plugin_playwright_playwright__browser_snapshot",
       "mcp__plugin_playwright_playwright__browser_click",
@@ -50,7 +41,10 @@
     "anthropic-skills:pdf": "user-invocable-only",
     "anthropic-skills:pptx": "user-invocable-only",
     "anthropic-skills:skill-creator": "user-invocable-only",
-    "anthropic-skills:xlsx": "user-invocable-only"
+    "anthropic-skills:xlsx": "user-invocable-only",
+    "anthropic-skills:android-widget-builder": "user-invocable-only",
+    "anthropic-skills:google-workspace": "user-invocable-only",
+    "anthropic-skills:iphone-widget-builder": "user-invocable-only"
   },
   "hooks": {
     "Notification": [
@@ -85,7 +79,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/Users/eric/.config/iterm2/cc-status",
+            "command": "$HOME/.config/iterm2/cc-status",
             "async": true
           }
         ]
@@ -105,7 +99,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/Users/eric/.config/iterm2/cc-status",
+            "command": "$HOME/.config/iterm2/cc-status",
             "async": true
           }
         ]
@@ -116,7 +110,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/Users/eric/.config/iterm2/cc-status",
+            "command": "$HOME/.config/iterm2/cc-status",
             "async": true
           }
         ]
@@ -127,7 +121,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/Users/eric/.config/iterm2/cc-status",
+            "command": "$HOME/.config/iterm2/cc-status",
             "async": true
           }
         ]
@@ -138,7 +132,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/Users/eric/.config/iterm2/cc-status",
+            "command": "$HOME/.config/iterm2/cc-status",
             "async": true
           }
         ]
@@ -149,7 +143,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/Users/eric/.config/iterm2/cc-status",
+            "command": "$HOME/.config/iterm2/cc-status",
             "async": true
           }
         ]
@@ -168,7 +162,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/Users/eric/.config/iterm2/cc-status",
+            "command": "$HOME/.config/iterm2/cc-status",
             "async": true
           }
         ]
@@ -179,7 +173,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/Users/eric/.config/iterm2/cc-status",
+            "command": "$HOME/.config/iterm2/cc-status",
             "async": true
           }
         ]
@@ -190,7 +184,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/Users/eric/.config/iterm2/cc-status",
+            "command": "$HOME/.config/iterm2/cc-status",
             "async": true
           }
         ]
@@ -201,7 +195,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/Users/eric/.config/iterm2/cc-status",
+            "command": "$HOME/.config/iterm2/cc-status",
             "async": true
           }
         ]
@@ -216,8 +210,9 @@
     "command": "input=$(cat); user=$(whoami); cwd=$(echo \"$input\" | jq -r '.workspace.current_dir' | sed \"s|$HOME|~|g\"); model=$(echo \"$input\" | jq -r '.model.display_name'); time=$(date +%H:%M); remaining=$(echo \"$input\" | jq -r '.context_window.remaining_percentage // empty'); cost=$(echo \"$input\" | jq -r '.cost.total_cost_usd // empty'); lines_added=$(echo \"$input\" | jq -r '.cost.total_lines_added // empty'); lines_removed=$(echo \"$input\" | jq -r '.cost.total_lines_removed // empty'); duration_ms=$(echo \"$input\" | jq -r '.cost.total_duration_ms // empty'); cd \"$(echo \"$input\" | jq -r '.workspace.current_dir')\" 2>/dev/null; branch=$(git --no-optional-locks rev-parse --abbrev-ref HEAD 2>/dev/null || echo ''); status=''; [ -n \"$branch\" ] && { [ -n \"$(git --no-optional-locks status --porcelain 2>/dev/null)\" ] && status='*'; }; B='\\033[38;2;30;102;245m'; G='\\033[38;2;64;160;43m'; Y='\\033[38;2;223;142;29m'; M='\\033[38;2;136;57;239m'; C='\\033[38;2;23;146;153m'; R='\\033[0m'; T='\\033[38;2;76;79;105m'; Rd='\\033[38;2;210;77;77m'; printf \"${C}${user}${R}:${B}${cwd}${R}\"; [ -n \"$branch\" ] && printf \" ${G}${branch}${Y}${status}${R}\"; [ -n \"$remaining\" ] && printf \" ${M}ctx:${remaining}%%${R}\"; printf \" ${T}${model}${R} ${Y}${time}${R}\"; [ -n \"$cost\" ] && printf \" ${C}\\$%.2f${R}\" \"$cost\"; { [ -n \"$lines_added\" ] || [ -n \"$lines_removed\" ]; } && { la=${lines_added:-0}; lr=${lines_removed:-0}; printf \" ${G}+${la}${R}/${Rd}-${lr}${R}\"; }; [ -n \"$duration_ms\" ] && { ds=$((duration_ms / 1000)); dm=$((ds / 60)); dh=$((dm / 60)); if [ \"$dh\" -gt 0 ]; then drm=$((dm % 60)); printf \" ${T}${dh}h${drm}m${R}\"; else printf \" ${T}${dm}m${R}\"; fi; }; echo"
   },
   "enabledPlugins": {
-    "codex@openai-codex": true,
-    "commit-commands@claude-plugins-official": true
+    "codex@openai-codex": false,
+    "commit-commands@claude-plugins-official": true,
+    "slack@anthropic-plugin-directory": true
   },
   "extraKnownMarketplaces": {
     "karpathy-skills": {
@@ -236,6 +231,7 @@
   "alwaysThinkingEnabled": true,
   "tui": "fullscreen",
   "autoDreamEnabled": true,
+  "theme": "auto",
   "autoCompactEnabled": true,
   "remoteControlAtStartup": true,
   "crossSessionInbound": "accept",
