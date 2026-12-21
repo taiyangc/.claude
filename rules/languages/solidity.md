@@ -12,8 +12,8 @@ and helper-contract names belong in the project's own Solidity rule file
 
 ## Formatting (mandatory)
 
-- **Always run `forge fmt` immediately after any Solidity change** — source
-  files, test files, scripts, interfaces, libraries. No exceptions.
+- Run `forge fmt` after any Solidity change — source files, test files,
+  scripts, interfaces, libraries.
 - Run it BEFORE `forge build` / `forge test` / `forge coverage` so subsequent
   diffs are about logic, not whitespace. Mixed formatting + logic changes in
   the same commit are a review-readability regression.
