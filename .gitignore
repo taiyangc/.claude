@@ -29,6 +29,7 @@ rm-guard/
 cc-plugin-buddy/
 
 # Private agent definitions (un-ignore one here to share it)
+/agents
 /agents/
 
 # Analytics and telemetry
@@ -52,6 +53,7 @@ settings.local.json
 .credentials.json
 
 # Tasks
+tasks
 tasks/
 
 # OS-specific

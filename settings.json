@@ -233,6 +233,7 @@
   "autoDreamEnabled": true,
   "theme": "auto",
   "autoCompactEnabled": true,
+  "cleanupPeriodDays": 90,
   "remoteControlAtStartup": true,
   "crossSessionInbound": "accept",
   "agentPushNotifEnabled": true,
